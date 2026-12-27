@@ -58,6 +58,18 @@ if (!CLOSE.includes("before it becomes my action item")) {
 if (LINE.startsWith('"') || LINE.endsWith('"')) {
   throw new Error("line must not be wrapped in quotes");
 }
+// Revision 3: closing-question guard — the line ends on a
+// genuine question to the room (he needs the agreement
+// explained before it lands on him), so the close must end
+// with "?", and the two one-word fragments are the rhythm,
+// so each must appear exactly once — a duplicated fragment
+// would turn the escalation into a stutter.
+if (!CLOSE.endsWith("?")) {
+  throw new Error("close must end with a question mark");
+}
+if (LINE.split("Loudly.").length !== 2 || LINE.split("Twice.").length !== 2) {
+  throw new Error("fragments must each appear exactly once");
+}
 
 let outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 try {
